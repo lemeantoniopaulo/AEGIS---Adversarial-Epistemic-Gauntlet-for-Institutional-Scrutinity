@@ -1,0 +1,13 @@
+{
+  "rip_version": "1.0.0",
+  "aegis_version": "0.6.0",
+  "source_commit": "8a06d90e0eb94fabae905ee9837e0f6125fbdc74",
+  "scope": "nine shared operational files",
+  "original_exact": 7,
+  "original_terminal_whitespace_differences": 2,
+  "corrections": "restored plugin bytes to public operational paths",
+  "private_manifests": "excluded from public payload",
+  "backup": "pending",
+  "ci": "pending observed run",
+  "empirical_validation": "not performed"
+}
