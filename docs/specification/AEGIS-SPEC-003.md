@@ -1,0 +1,30 @@
+# AEGIS-SPEC-003 — v0.5.0 — Integridade e veracidade das fontes
+Data: 08/12/2026. Suplemento normativo de AEGIS-SPEC-001 e AEGIS-SPEC-002; prevalece nos pontos de conflito. Mantém cinco gates, oito motores e três ciclos. Não constitui instrumento diagnóstico de mentira validado nem parecer jurídico.
+
+## 1. G01-I: controle obrigatório de integridade da fonte
+Para cada proposição material e fonte relevante, formular hipóteses concorrentes ANTES de atribuir peso probatório, aplicando a mesma taxonomia a fontes oficiais, particulares, acusatórias, defensivas e ao próprio auditor. Não excluir falsidade deliberada por cargo, reputação, assinatura, juramento ou autoridade. Não presumir dolo por lacuna, discordância, interesse ou identidade. Distinguir autenticidade do documento, integridade dos bits, fidelidade do registro, exatidão da observação, validade da inferência e sinceridade do declarante; uma propriedade não implica outra. A fé pública e a competência normativa podem ter efeitos jurídicos próprios, que não dispensam o escrutínio factual. Não alterar o ônus legal da prova.
+
+## 2. Conjunto mínimo de hipóteses por fonte
+H-I01: observação e registro corretos, inclusive documentação concisa porém suficiente para a conclusão delimitada.
+H-I02: observação correta, documentação incompleta ou inferência equivocada.
+H-I03: erro involuntário de percepção, memória, mensuração, classificação ou transcrição.
+H-I04: viés contextual, seleção ou contaminação informacional sem intenção demonstrada.
+H-I05: afirmação objetivamente falsa, com estado mental indeterminado.
+H-I06: falsidade deliberada ou fabricação consciente de achado/declaração.
+H-I07: omissão material involuntária ou deliberada (separar as duas modalidades).
+H-I08: alteração, substituição, perda, adulteração ou atribuição errônea do registro na cadeia documental (separar intencional e não intencional).
+H-I09: combinação de mecanismos ou insuficiência de informação para discriminar.
+Hipóteses podem sobrepor-se; adaptar à proposição e justificar as não aplicáveis. A enumeração não equivale a acusação, probabilidade, plausibilidade empírica demonstrada nem evidência de crime. Não publicar imputação pessoal sem suporte. Priorizar testes conforme relevância e possibilidade, não por gravidade retórica.
+
+## 3. Não identificabilidade e testes discriminantes
+Construir matriz hipótese × evidência: previsões condicionais, observações disponíveis, alternativas, dados faltantes e teste bilateral. Identificar quando estados distintos da realidade geram o mesmo resultado documental. Se não houver discriminante, registrar não identificabilidade no corpus, sem atribuir equiprobabilidade. Separar (a) incompatibilidade objetiva, (b) conhecimento da falsidade e (c) intenção, quando pertinente; contradição não prova mentira. Não usar aparência, linguagem corporal, identidade ou mera coerência narrativa como detector de dolo. Procurar registros contemporâneos independentes, originais, anexos, medições, logs e versões, trilhas de autoria, revisão técnica e esclarecimentos; verificar alcance temporal, qualidade, independência e capacidade de detectar o fenômeno. Hash comprova integridade de bits desde referência confiável, não veracidade. A ausência de marca em vídeo posterior só é discriminante se visibilidade, data, sensibilidade e evolução temporal forem justificadas. Preservar dados pessoais e acesso autorizado. Teste deve poder confirmar ou contrariar qualquer parte.
+
+## 4. Integração aos gates e motores
+G00: separar autenticidade, acesso, observação primária e registro derivado; mapear cadeia de custódia e versões. G01-I: executar matriz de integridade e troca contrafactual de autoria, sem alegar cegamento real. G02: distinguir omissão material documentada de intenção hipotética; inventariar registros esperados e indisponíveis. G03: rastrear a passagem de observação a conclusão; avaliar se erros, falsidades ou omissões seriam detectáveis, inclusive em condições de dupla opacidade. G04: auditar se o próprio auditor excluiu hipótese de falsidade oficial ou presumiu fraude, confundiu erro e dolo, exagerou capacidade de teste, inventou fonte ou omitiu hipótese favorável. Reabrir achados afetados e preservar histórico.
+M01: assimetria de escrutínio e atribuição de credibilidade. M02: imunização de qualquer narrativa. M03: capacidade de detectar falsidade objetiva e erro, separada da intenção. M04: causas concorrentes da divergência e identificabilidade. M05: independência e procedência. M06: riscos de erro e garantias; se jurídico, separar hipótese de tipificação, requisitos e prova, verificando norma aplicável. M07: autoridade usada como garantia de veracidade. M08: testar garantia inferencial entre divergência, falsidade e dolo. Ciclo II: confrontar cada classificação com hipóteses rivais e controles negativos. Ciclo III: melhor defesa da integridade e melhor crítica, sem fabricar evidências. G04 obrigatório antes da síntese.
+
+## 5. Contrato de saída
+Registrar por fonte/proposição: identificação, referências, hipótese, aplicabilidade, estado, fundamento, alternativas, teste discriminante, resultados e limites. Estados: documentado (ocorrência textual), sustentado (inferência limitada), inconclusivo, refutado, não testável no corpus, não aplicável (justificado). Não usar estado documentado para intenção inferida. Separar conclusão sobre exatidão objetiva da conclusão sobre intenção, mesmo se ambas inconclusivas. Se teste ainda não executado, declarar expressamente. Relatório deve incluir matriz source_integrity, além das exigências anteriores; relatório sem matriz ou sem G04 não pode ser declarado integral. Nenhuma pontuação de honestidade, taxa de erro ou risco quantitativo inventado. Não afirmar que viés foi eliminado. A especificação descreve controles procedimentais, não validação empírica.
+
+## 6. Regra de fechamento
+Uma declaração não refutada por falta de acesso aos dados não está validada; uma declaração opaca não está demonstrada falsa. A origem institucional não elimina a hipótese de falsidade, e a suspeita não substitui sua prova. A mesma regra vale para a defesa, a acusação e a auditoria.

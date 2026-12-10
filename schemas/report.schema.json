@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "scope",
+    "coverage",
+    "cycles_completed",
+    "sources",
+    "hypotheses",
+    "findings",
+    "attacks",
+    "limitations",
+    "gates",
+    "negative_inventory",
+    "inference_chains",
+    "auditor_fmea",
+    "revisions",
+    "source_integrity"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "string"
+    },
+    "cycles_completed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "proposition",
+          "inference",
+          "alternative",
+          "revision_test",
+          "impact",
+          "limits",
+          "motors",
+          "sources",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "proposition": {
+            "type": "string"
+          },
+          "inference": {
+            "type": "string"
+          },
+          "alternative": {
+            "type": "string"
+          },
+          "revision_test": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "motors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05",
+                "M06",
+                "M07",
+                "M08"
+              ]
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "enum": [
+              "documentado",
+              "sustentado",
+              "inconclusivo",
+              "refutado",
+              "não testável no corpus"
+            ]
+          }
+        }
+      }
+    },
+    "attacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "target",
+          "objection",
+          "response",
+          "effect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "objection": {
+            "type": "string"
+          },
+          "response": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "motor": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "source_refs",
+          "claim_id",
+          "basis",
+          "gap",
+          "impact",
+          "revision_test",
+          "diligence",
+          "limit"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "gap": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "revision_test": {
+            "type": "string"
+          },
+          "diligence": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "G00",
+              "G01",
+              "G02",
+              "G03",
+              "G04"
+            ]
+          },
+          "status": {
+            "enum": [
+              "verificado",
+              "parcial",
+              "bloqueado",
+              "não aplicável",
+              "não executado"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "minItems": 5,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "G00"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "G01"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "G02"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "G03"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "G04"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "negative_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "element",
+          "requirement_basis",
+          "classification_basis",
+          "impact",
+          "recovery",
+          "discriminating_test",
+          "status",
+          "source_refs"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "element": {
+            "type": "string"
+          },
+          "requirement_basis": {
+            "type": "string"
+          },
+          "classification_basis": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "string"
+          },
+          "discriminating_test": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "apresentado",
+              "ausente no documento examinado",
+              "não localizado no corpus",
+              "inacessível",
+              "comprovadamente inexistente",
+              "não aplicável"
+            ]
+          }
+        }
+      }
+    },
+    "inference_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "observation",
+          "procedure",
+          "inference",
+          "conclusion",
+          "alternatives",
+          "limitations",
+          "source_refs"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "procedure": {
+            "type": "string"
+          },
+          "inference": {
+            "type": "string"
+          },
+          "conclusion": {
+            "type": "string"
+          },
+          "alternatives": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "auditor_fmea": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "failure_mode",
+          "effect",
+          "hypothetical_cause",
+          "detection",
+          "prevention",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "failure_mode": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "hypothetical_cause": {
+            "type": "string"
+          },
+          "detection": {
+            "type": "string"
+          },
+          "prevention": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "previous",
+          "new",
+          "reason",
+          "source_refs"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "previous": {
+            "type": "string"
+          },
+          "new": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "source_integrity": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "claim_id",
+          "hypothesis_id",
+          "hypothesis",
+          "applicability",
+          "state",
+          "basis",
+          "alternatives",
+          "discriminating_test",
+          "test_result",
+          "objective_accuracy",
+          "intent",
+          "limits"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "documentado",
+              "sustentado",
+              "inconclusivo",
+              "refutado",
+              "não testável no corpus",
+              "não aplicável"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternatives": {
+            "type": "string",
+            "minLength": 1
+          },
+          "discriminating_test": {
+            "type": "string",
+            "minLength": 1
+          },
+          "test_result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objective_accuracy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limits": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

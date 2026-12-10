@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: Please cite the repository and exact commit used.
+title: AEGIS - Adversarial Epistemic Gauntlet for Institutional Scrutiny
+type: software
+version: 0.6.0
+authors:
+  - name: AEGIS project contributors
+repository-code: https://github.com/lemeantoniopaulo/AEGIS---Adversarial-Epistemic-Gauntlet-for-Institutional-Scrutinity
