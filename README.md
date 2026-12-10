@@ -17,6 +17,8 @@ Five auditability gates (G00–G04), eight epistemic engines (Van Dijk, Lakatos,
 - [Consolidated specification (Portuguese)](docs/specification/AEGIS-v0.6.0-Consolidated.md)
 - [Host-neutral procedural skill](plugins/aegis-audit/skill.md)
 - [Traceability](docs/architecture/TRACEABILITY.md)
+- [Release Integrity Protocol (RIP v1.0.0)](docs/governance/AEGIS-RIP.md)
+- [Release SHA-256 manifest](releases/v0.6.0/SHA256SUMS) | [Verification report](releases/v0.6.0/verification-report.json)
 - [Experimental validation proposal](docs/roadmap/AEGIS-SPEC-005.md)
 - [Benchmark datasheet](benchmark/DATASHEET.md)
 - [Schemas](schemas/)
