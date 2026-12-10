@@ -8,6 +8,16 @@
   "corrections": "restored plugin bytes to public operational paths",
   "private_manifests": "excluded from public payload",
   "backup": "pending",
-  "ci": "pending observed run",
-  "empirical_validation": "not performed"
+  "ci": {
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48545241000,
+    "commit": "7071f1960a8c9d9e170bed0f270b1b1c2780fd43"
+  },
+  "empirical_validation": "not performed",
+  "post_publication_readback": {
+    "shared_operational_files": 9,
+    "exact_text_matches": 9,
+    "scope": "public operational files only"
+  }
 }
