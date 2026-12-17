@@ -1,15 +1,1 @@
-# Requirement traceability
-
-| Requirement | Component | Evidence of verification |
-|---|---|---|
-| Symmetry and source integrity | G01/G01-I, M01/M05/M08 | Authority swaps, integrity fixtures |
-| Completeness | G00/G02 | Missing vs inaccessible evidence |
-| Inference | G03, M03/M04/M08 | Causal and warrant controls |
-| Circularity | M02/M07 | Legitimate revision vs immunization |
-| Burden and safeguards | M06 | Procedural counterexamples |
-| Meta-audit | G04; EF-01–15 (experimental rubric) | Traceability, negative controls |
-| Output | JSON schemas | Structural validation only |
-
-These mappings are proposed verification links, not evidence of passed empirical tests.
-
-Cancelled: FEA/SPEC-004, FEL, RIP and NEXT. Historical mappings do not apply to the active core.
+# AEGIS 0.7.1 | rastreabilidade\n\nNúcleo normativo: SPEC-001 (motores), SPEC-002 (gates), SPEC-003 (integridade) e [especificação consolidada](../specification/AEGIS-v0.7.1-Core.md). Os controles de [argumentação](../methods/ARGUMENTATION.md) e [mídia](../methods/MULTIMODAL.md) são requisitos transversais, não motores adicionais.\n\nSPEC-005 é plano experimental sem validação de campo. Os casos em [tests](../../tests/argumentation_multimodal_cases.md) são sintéticos. Os documentos de SPEC-004, FEA, FEL, NEXT e RIP constituem histórico cancelado, não autoridade operacional.\n\nCódigo de execução e arquivo do plugin não incluem material audiovisual particular, prontuários ou dados de processos. Commits anteriores preservam versões superadas. O plugin privado v0.7.1 é uma distribuição distinta da documentação pública, cuja equivalência semântica é conferida por descrição dos mesmos requisitos, não por identidade binária.\n
