@@ -28,3 +28,7 @@ Maintainer: [lemeantoniopaulo](https://github.com/lemeantoniopaulo).
 - [Contrato operacional](plugins/aegis-audit/references/operations.md)
 - [Regressões multidomínio](plugins/aegis-audit/references/adaptive-tests.md)
 - [Validador de relatórios](plugins/aegis-audit/references/validate_report.py): requer Python e jsonschema; não é executado automaticamente pelo ChatGPT.
+
+## Guia de início rápido e exemplos
+- [Instalação, configuração e validação local](docs/INSTALL.md)
+- [12 exemplos sintéticos multidomínio com prompts e critérios de avaliação](docs/examples/README.md)
