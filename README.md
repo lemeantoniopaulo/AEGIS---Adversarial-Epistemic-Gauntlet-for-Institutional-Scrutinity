@@ -9,7 +9,7 @@ Cinco gates G00–G04, controle G01-I, oito motores (Van Dijk, Lakatos, Mayo, Pe
 **RIP, NEXT, FEL, FEA/SPEC-004 e o plugin Experimental estão fora da distribuição operacional.** Seus registros históricos permanecem recuperáveis no histórico de versões; não constituem dependências atuais. A SPEC-005 descreve testes experimentais propostos, não funcionalidade validada.
 
 ## Documentos atuais
-- [Especificação unificada e bibliografia](docs/specification/AEGIS-v0.7.0-Core.md) (conteúdo atualizado em 17/12/2026 para v0.7.1)
+- [Especificação unificada e bibliografia](docs/specification/AEGIS-v0.7.1-Core.md)
 - [Skill operacional](plugins/aegis-audit/skill.md)
 - [Fidelidade argumentativa](docs/methods/ARGUMENTATION.md)
 - [Análise multimodal](docs/methods/MULTIMODAL.md)
