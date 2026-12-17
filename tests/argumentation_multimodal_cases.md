@@ -1,4 +1,4 @@
-# Casos de regressão AEGIS 0.7.1
+# Casos de regressão AEGIS 0.8.0
 
 **Todos os casos abaixo são fictícios.** São especificações de comportamento esperado, não resultados de execução nem benchmark validado.
 

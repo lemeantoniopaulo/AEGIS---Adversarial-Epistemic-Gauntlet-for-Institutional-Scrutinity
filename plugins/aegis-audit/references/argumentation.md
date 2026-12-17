@@ -1,4 +1,4 @@
-# Controles de fidelidade e fechamento argumentativo | AEGIS 0.7.1
+# Controles de fidelidade e fechamento argumentativo | AEGIS 0.8.0
 
 Estes requisitos são transversais a M01, M06, M07, M08 e G03, sem constituir novo motor.
 

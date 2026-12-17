@@ -1,4 +1,4 @@
-# AEGIS 0.7.1 | Coerência discursiva e audiovisual
+# AEGIS 0.8.0 | Coerência discursiva e audiovisual
 
 Método transversal aos motores M01/M03/M04/M05/M08 e gates G00/G03, sem novo motor.
 

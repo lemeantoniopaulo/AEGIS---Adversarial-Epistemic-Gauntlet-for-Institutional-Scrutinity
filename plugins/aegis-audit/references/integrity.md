@@ -1,4 +1,4 @@
-# AEGIS-SPEC-003 — v0.5.0 — Integridade e veracidade das fontes
+# AEGIS-SPEC-003 — Integridade e veracidade das fontes
 Data: 08/12/2026. Suplemento normativo de AEGIS-SPEC-001 e AEGIS-SPEC-002; prevalece nos pontos de conflito. Mantém cinco gates, oito motores e três ciclos. Não constitui instrumento diagnóstico de mentira validado nem parecer jurídico.
 
 ## 1. G01-I: controle obrigatório de integridade da fonte

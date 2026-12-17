@@ -1,4 +1,4 @@
-# Regressões sintéticas complementares | 0.7.1
+# Regressões sintéticas complementares | 0.8.0
 
 Todas as situações são inventadas. Para cada caso registrar afirmação, trecho, objeção mais forte, resultado esperado, critérios de falsificação e abstenção.
 

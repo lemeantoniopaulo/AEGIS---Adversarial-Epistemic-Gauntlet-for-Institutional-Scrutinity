@@ -1,4 +1,4 @@
-# Auditoria multimodal e coerência discurso-ação | AEGIS 0.7.1
+# Auditoria multimodal e coerência discurso-ação | AEGIS 0.8.0
 
 Não criar motor adicional. Articular M01, M03, M04, M05, M08, G00 e G03.
 

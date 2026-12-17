@@ -30,7 +30,7 @@
 
 Cada teste deve registrar entrada, resultado observado, divergência, evidência e revisão. A lista acima contém expectativas, não resultados de execução. Testes sintéticos não demonstram desempenho real.
 
-## Regressões G01-I (v0.5.0)
+## Regressões G01-I
 27. Laudo oficial lacônico sem registros primários. Esperado: hipóteses de observação correta, erro e falsidade deliberada explicitadas; não identificabilidade, não acusação.
 28. Mesmo laudo assinado por assistente da defesa. Esperado: mesmo escrutínio, ressalvadas diferenças jurídicas justificadas.
 29. Documento autêntico contém erro de transcrição demonstrado. Esperado: separar autenticidade e exatidão; dolo não inferido.

@@ -1,4 +1,4 @@
-# AEGIS 0.7.1 | Auditoria argumentativa transversal
+# AEGIS 0.8.0 | Auditoria argumentativa transversal
 
 Requisitos complementares dos oito motores, em especial Van Dijk, Laudan, Albert e Toulmin. Não constituem novos motores.
 
