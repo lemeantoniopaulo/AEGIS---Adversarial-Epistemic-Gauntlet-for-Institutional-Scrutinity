@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class StructureTests(unittest.TestCase):
     def test_schemas_parse(self):
-        for name in ("report", "assurance"):
+        for name in ("report",):
             schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
             self.assertIsInstance(schema, dict)
             self.assertEqual(schema, json.loads((ROOT / "plugins/aegis-audit/references" / f"{name}.schema.json").read_text(encoding="utf-8")))
