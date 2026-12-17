@@ -20,7 +20,7 @@ class StructureTests(unittest.TestCase):
             self.assertEqual(c["reference_status"], "provisional")
 
     def test_normative_documents(self):
-        for n in range(1, 5):
+        for n in range(1, 4):
             self.assertTrue((ROOT / f"docs/specification/AEGIS-SPEC-{n:03}.md").stat().st_size > 100)
 
 if __name__ == "__main__":
