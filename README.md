@@ -3,20 +3,22 @@
 
 *Nulla auctoritas supra probationem.*
 
-## Active scope — 0.7.0 core
-Five auditability gates G00–G04, G01-I source integrity, eight epistemic engines (Van Dijk, Lakatos, Mayo, Pearl, Haack, Laudan, Albert, Toulmin) and three adversarial cycles. AL4 is complementary research; ABC/EFI/ECT/EMA/EAS are experimental proposals, not validated functionality.
+## Núcleo único 0.7.1
+Cinco gates G00–G04, controle G01-I, oito motores (Van Dijk, Lakatos, Mayo, Pearl, Haack, Laudan, Albert e Toulmin), três ciclos adversariais, requisitos de fidelidade argumentativa e de coerência discursiva-audiovisual.
 
-**RIP, NEXT, FEA (SPEC-004) and FEL are cancelled.** Earlier releases and documents remain historical, not operational authorities.
+**RIP, NEXT, FEL, FEA/SPEC-004 e o plugin Experimental estão fora da distribuição operacional.** Seus registros históricos permanecem recuperáveis no histórico de versões; não constituem dependências atuais. A SPEC-005 descreve testes experimentais propostos, não funcionalidade validada.
 
-## Documentation
-- [Unified core specification and bibliography (Portuguese)](docs/specification/AEGIS-v0.7.0-Core.md)
-- [Procedural skill](plugins/aegis-audit/skill.md)
-- [Traceability](docs/architecture/TRACEABILITY.md)
-- [Experimental validation proposal](docs/roadmap/AEGIS-SPEC-005.md)
-- [Benchmark datasheet](benchmark/DATASHEET.md)
-- [Schemas](schemas/)
-- [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)
+## Documentos atuais
+- [Especificação unificada e bibliografia](docs/specification/AEGIS-v0.7.0-Core.md) (conteúdo atualizado em 17/12/2026 para v0.7.1)
+- [Skill operacional](plugins/aegis-audit/skill.md)
+- [Fidelidade argumentativa](docs/methods/ARGUMENTATION.md)
+- [Análise multimodal](docs/methods/MULTIMODAL.md)
+- [Casos sintéticos de regressão](tests/argumentation_multimodal_cases.md)
+- [Rastreabilidade](docs/architecture/TRACEABILITY.md)
+- [Benchmark proposto](docs/roadmap/AEGIS-SPEC-005.md)
 
-No autonomous runtime, independent agents, empirical certification or automatic legal determination is claimed. Historical releases are not rebuilt by this revision. Structural tests do not establish epistemic accuracy.
+As especificações 001–003 preservam a fundamentação constitutiva. Documentos 004, governança RIP, releases antigos e fluxos de integridade legados são históricos. A distribuição não contém dados de processos particulares, gravações, prontuários ou identidade de envolvidos.
+
+**Limites:** protocolo instrucional, sem motor autônomo, peritos independentes simulados, execução clínica ou jurídica automatizada, nem certificação empírica. Casos sintéticos e testes estruturais não validam acurácia epistemológica.
 
 Maintainer: [lemeantoniopaulo](https://github.com/lemeantoniopaulo).
