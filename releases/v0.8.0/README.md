@@ -1,3 +1,3 @@
-# AEGIS 0.8.0 — distribuição de teste
+# AEGIS 0.8.0
 
-`AEGIS-0.8.0-chatgpt.zip` contém o plugin portátil completo, com manifesto na raiz e uma skill. Importar em ambiente que aceite plugins personalizados; para instalação existente, usar atualização com a mesma identidade. Não é uma publicação no diretório público do ChatGPT. A cópia pública omite o e-mail do autor. O pacote não contém dados privados nem depende de servidor MCP. Testes estruturais locais: fixture válida com três e cinco ciclos, rejeições de gate ausente, duplicata, órfão, ciclo excedente, cobertura ausente e ID vazio. Benchmark independente e execução no host ainda não verificados.
+[Pacote portátil para ChatGPT](AEGIS-0.8.0-chatgpt.zip). Contém manifesto, skill e referências operacionais. Consulte o [guia de instalação](../../docs/INSTALL.md). Requer ambiente compatível com plugins personalizados. A avaliação empírica independente de desempenho não foi concluída.

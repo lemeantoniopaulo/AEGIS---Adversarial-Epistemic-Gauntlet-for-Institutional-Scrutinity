@@ -1,7 +1,7 @@
 # AEGIS 0.8.0 — contrato operacional unificado (teste)
 
 ## Vigência e arquitetura
-Uma skill, oito motores M01–M08, cinco gates principais G00–G04 e subgate obrigatório G01-I, seis registros de gate. Os fundamentos e bibliografia de SPEC-001 a 003, REQ-ARG e REQ-MM permanecem vigentes. Esta referência integra as regras operacionais divergentes, não constitui nova teoria, módulo ou motor. Roadmaps, APIs MCP, certificações e servidores propostos não são implementação. SPEC-005 é experimental. Não reativar RIP/NEXT/FEL/FEA. O JSON Schema é contrato de saída, não certificação de verdade. Os documentos históricos permanecem como fontes da arquitetura.
+Uma skill, oito motores M01–M08, cinco gates principais G00–G04 e subgate obrigatório G01-I, seis registros de gate. Os fundamentos e bibliografia de SPEC-001 a 003, REQ-ARG e REQ-MM permanecem vigentes. Esta referência define as regras de execução do núcleo. Roadmaps, APIs MCP, certificações e servidores propostos não são implementação. SPEC-005 é experimental. O JSON Schema é contrato de saída, não certificação de verdade.
 
 ## Profundidade adaptativa
 - D1 triagem: inventário, proposições, relevância e lacunas; registrar todos os gates com status real; conclusões limitadas ao que foi observado. Sem veredito de suficiência material; motores não executados explicitados.

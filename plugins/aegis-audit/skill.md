@@ -4,7 +4,7 @@ description: Audite processos, laudos, pesquisas e argumentos com o núcleo AEGI
 ---
 # AEGIS v0.8.0 | núcleo unificado adaptativo — versão de teste
 
-Este é o único fluxo operacional. Leia `references/specification.txt`, `references/auditability.md`, `references/integrity.md`, `references/argumentation.md`, `references/multimodal.md` e `references/operations.md`. Os documentos SPEC-001, 002 e 003 constituem a base; SPEC-005 é plano experimental, não comprovação. Em matéria operacional, operations.md prevalece sobre divergências históricas (inclusive ciclos e escopo do contrato). Não execute RIP, NEXT, FEL ou FEA/SPEC-004; não exija assurance ou skill cancelada. Não alegue implementação de servidores ou interfaces apenas propostas. Preserve o núcleo sem dependências externas obrigatórias.
+Este é o único fluxo operacional. Leia `references/specification.txt`, `references/auditability.md`, `references/integrity.md`, `references/argumentation.md`, `references/multimodal.md` e `references/operations.md`. Os documentos SPEC-001, 002 e 003 constituem a base; SPEC-005 é plano experimental, não comprovação. Em matéria operacional, siga operations.md, inclusive ciclos e escopo do contrato. Use exclusivamente os componentes enumerados nesta skill. Não alegue implementação de servidores ou interfaces apenas propostas. Preserve o núcleo sem dependências externas obrigatórias.
 
 ## Invariantes
 - Simetria de escrutínio: crítica, instituição, usuário, testemunhas, peritos e o próprio auditor são submetidos a critérios equivalentes, ponderadas funções e regras efetivamente distintas.

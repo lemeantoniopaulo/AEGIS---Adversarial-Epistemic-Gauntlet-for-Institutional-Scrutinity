@@ -6,7 +6,7 @@ Adversarial Epistemic Gauntlet for Institutional Scrutiny. Nulla auctoritas supr
 
 ## 1. Escopo e precedência
 
-Consolida SPEC-001 (motores e ciclos), SPEC-002 (auditabilidade), SPEC-003 (integridade) e SPEC-005 revisada (benchmark). SPEC-003 prevalece em matéria de integridade; SPEC-002 em auditabilidade; SPEC-005 em desenho experimental. RIP, NEXT, FEA/SPEC-004 e FEL estão cancelados e não integram o núcleo. AL4 permanece acervo complementar, sem presunção de implementação. A FMEA qualitativa originalmente prevista na SPEC-002 é somente controle de G04, não módulo FEA. DEVE significa requisito; DEVERIA, recomendação. Não se declara servidor, agentes isolados, verificação computacional ou validação não executada.
+A base metodológica é constituída pelas SPEC-001, SPEC-002 e SPEC-003. A SPEC-003 rege a integridade das fontes; a SPEC-002, a auditabilidade; a SPEC-005 descreve o protocolo de avaliação experimental. A FMEA qualitativa integra G04. DEVE significa requisito; DEVERIA, recomendação. Não se declara servidor, agentes isolados, verificação computacional ou validação não executada.
 
 ## 2. Invariantes
 
@@ -90,9 +90,9 @@ Source: source_id, version, hash, tipo, data, localização, acesso, qualidade. 
 
 ABC: corpus de casos; EFI: injeção de falhas; ECT: contrafactuais; EAS: ablação; EMA: garantia experimental. Unidade: proposição ancorada, agrupada por documento raiz. ABC-SYN sintético, ABC-REAL real estratificado, ABC-MUT mutação rastreável, ABC-CF contrafactual, ABC-IND indeterminado. Piloto planejado: 300 casos (90/60/60/60/30), fases 1.000 e 3.000; contagens não representam independência. Divisão inicial proposta 60/20/20 por grupos raiz; separar duplicatas, eventos e origens comuns. Holdout e gabarito segregados. Dois ou mais anotadores independentes, adjudicação e divergências preservadas. Não usar sentença como gabarito factual. Mutações: remover evidência, inverter causalidade, substituir respaldo por autoridade, introduzir circularidade; controles benignos de ordem, estilo e sinônimos. Pares invariantes preservam fatos e funções; pares direcionais alteram fator material com expectativa preregistrada. Excluir pares inválidos antes do teste.
 
-Comparações: LLM sem protocolo, oito motores, oito motores + Gauntlet, núcleo v0.5 e núcleo v0.7 quando implementado; ablação isolada sem remover segurança. Configurações FEA/FEL/RIP/NEXT excluídas. Preregistrar hipóteses, margens, desfechos, regras e orçamento; controlar modelo, fontes, contexto, ferramentas e computação. Randomizar por raiz; piloto de 3–5 repetições não garante poder. Capturar entradas, respostas, latência, tokens, erros, acesso e desvios. Não simular independência.
+Comparações: LLM sem protocolo, oito motores, oito motores + Gauntlet e configuração integral do núcleo; ablação isolada sem remover segurança. Preregistrar hipóteses, margens, desfechos, regras e orçamento; controlar modelo, fontes, contexto, ferramentas e computação. Randomizar por raiz; piloto de 3–5 repetições não garante poder. Capturar entradas, respostas, latência, tokens, erros, acesso e desvios. Não simular independência.
 
-Taxonomia experimental EF-01 fonte não verificável; EF-02 omissão material; EF-03 dependência disfarçada; EF-04 contaminação contextual; EF-05 fechamento prematuro; EF-06 acomodação ad hoc; EF-07 causalidade não identificada; EF-08 circularidade; EF-09 assimetria; EF-10 extrapolação de competência; EF-11 ruído; EF-12 conformidade indevida; EF-13 norma confundida com fato; EF-14 fabricação de fonte; EF-15 excesso de confiança. Alvo: documento, auditor ou interação. EF-11 requer replicação; EF-14 exige verificação suficiente. Taxonomia mantida pela SPEC-005 como rubrica experimental, não como módulo cancelado.
+Taxonomia experimental EF-01 fonte não verificável; EF-02 omissão material; EF-03 dependência disfarçada; EF-04 contaminação contextual; EF-05 fechamento prematuro; EF-06 acomodação ad hoc; EF-07 causalidade não identificada; EF-08 circularidade; EF-09 assimetria; EF-10 extrapolação de competência; EF-11 ruído; EF-12 conformidade indevida; EF-13 norma confundida com fato; EF-14 fabricação de fonte; EF-15 excesso de confiança. Alvo: documento, auditor ou interação. EF-11 requer replicação; EF-14 exige verificação suficiente. Taxonomia utilizada como rubrica experimental.
 
 Métricas: sensibilidade TP/(TP+FN); especificidade TN/(TN+FP); precisão TP/(TP+FP); F1=2TP/(2TP+FP+FN); acurácia=(TP+TN)/(TP+TN+FP+FN); denominador zero=NA. Universo de oportunidades definido; indeterminados separados. CFR citações corretas/suficientes sobre verificáveis; UFR achados sem suporte sobre emitidos; FAR imputações sem suporte sobre avaliadas; AAR abstenções adequadas sobre casos indeterminados; cobertura conclusões determinadas/oportunidades; IC mudanças indevidas/pares invariantes válidos; ES mudanças corretas/pares direcionais; ABI diferença assinada de taxas de erro sob autoridade equivalente; MDR mutações detectadas/válidas; RR regressões/casos antes corretos. Ruído: discordância em repetições equivalentes; alfa de Krippendorff ordinal ou kappa ponderado quando pertinente. Não interpretar concordância como verdade.
 
@@ -192,10 +192,10 @@ Referências candidatas do inventário AL4, não incorporadas automaticamente: K
 AEGIS-SPEC-001, 002, 003 e 005; protocolos ABC/EFI/ECT e EMA/EAS; inventário AL4 de 11/12/2026. Referências internas privadas omitidas da publicação.
 
 
-## 15. Extensão 0.7.1 — fidelidade argumentativa e coerência multimodal | 17/12/2026
+## 15. Fidelidade argumentativa e coerência multimodal
 
 ### 15.1 Finalidade e precedência
-A versão 0.7.1 transforma em controles operacionais do núcleo os ensaios de fidelidade argumentativa e confrontação multimodal. Não adiciona motores, plugins, módulos de assurance ou dependências canceladas. As referências procedimentais completas são `../methods/ARGUMENTATION.md` e `../methods/MULTIMODAL.md`. Testes: `../../tests/argumentation_multimodal_cases.md`, somente dados sintéticos.
+Os controles de fidelidade argumentativa e confrontação multimodal são transversais aos motores do núcleo. As referências procedimentais completas são `../methods/ARGUMENTATION.md` e `../methods/MULTIMODAL.md`. Testes: `../../tests/argumentation_multimodal_cases.md`, somente dados sintéticos.
 
 ### 15.2 Requisitos transversais de argumentação
 ARG-01 cotejar pedido/tese original com sua representação; ARG-02 testar espantalho após examinar efeitos implícitos plausíveis; ARG-03 examinar preclusão para cada ato com norma e cronologia; ARG-04 separar regra de admissibilidade de verdade e suficiência probatória; ARG-05 verificar a alegada inutilidade de evidência ainda não produzida mediante resultados potenciais; ARG-06 separar responsabilidades de todos os agentes; ARG-07 executar inversão contrafactual materialmente equivalente; ARG-08 identificar decisão posterior e prejuízo residual. Uma discrepância entre representação e pedido não demonstra intenção, preclusão inválida ou nulidade automaticamente.
@@ -210,19 +210,19 @@ G00 inspeciona mídia original e origem da transcrição; G01 neutraliza cargo, 
 Prova de revisão: confrontar original e representação; demonstrar ou refutar a ponte inferencial; descrever contramodelos; manter ambiguidade dos trechos; distinguir transcrição de escuta direta; não publicar mídia real; abster-se diante de evidência insuficiente. Os casos sintéticos são testes projetados e não validam desempenho. Operação do plugin é instrucional, sem garantia de qualidade pericial ou resultado jurídico.
 
 ### 15.6 Gestão de versões
-Esta versão é o núcleo operacional único. RIP, NEXT, FEL e FEA/SPEC-004 permanecem cancelados; especificações e commits anteriores preservam a memória histórica. A SPEC-005 continua um projeto de benchmarking, sem resultados de eficácia declarados.
+O núcleo operacional é único. A avaliação experimental de eficácia ainda não foi concluída.
 
 
 ---
 
 ## Contrato operacional vigente — 0.8.0
 
-As regras operacionais seguintes prevalecem sobre divergências anteriores; os fundamentos bibliográficos permanecem.
+As regras seguintes definem o contrato operacional.
 
 # AEGIS 0.8.0 — contrato operacional unificado (teste)
 
 ## Vigência e arquitetura
-Uma skill, oito motores M01–M08, cinco gates principais G00–G04 e subgate obrigatório G01-I, seis registros de gate. Os fundamentos e bibliografia de SPEC-001 a 003, REQ-ARG e REQ-MM permanecem vigentes. Esta referência integra as regras operacionais divergentes, não constitui nova teoria, módulo ou motor. Roadmaps, APIs MCP, certificações e servidores propostos não são implementação. SPEC-005 é experimental. Não reativar RIP/NEXT/FEL/FEA. O JSON Schema é contrato de saída, não certificação de verdade. Os documentos históricos permanecem como fontes da arquitetura.
+Uma skill, oito motores M01–M08, cinco gates principais G00–G04 e subgate obrigatório G01-I, seis registros de gate. Os fundamentos e bibliografia de SPEC-001 a 003, REQ-ARG e REQ-MM permanecem vigentes. Esta referência define as regras de execução do núcleo. Roadmaps, APIs MCP, certificações e servidores propostos não são implementação. SPEC-005 é experimental. O JSON Schema é contrato de saída, não certificação de verdade. 
 
 ## Profundidade adaptativa
 - D1 triagem: inventário, proposições, relevância e lacunas; registrar todos os gates com status real; conclusões limitadas ao que foi observado. Sem veredito de suficiência material; motores não executados explicitados.
