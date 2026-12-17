@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Execute uma auditoria integral AEGIS neste documento.",
+      "Submeta minha tese ao Gauntlet Loop.",
+      "Audite a independência das evidências."
+    ],
+    "developerName": "Antonio Leme",
+    "displayName": "AEGIS",
+    "longDescription": "Auditoria epistêmica adversarial com núcleo unificado, oito motores, gates, escrutínio argumentativo e análise multimodal; sem certificação empírica.",
+    "shortDescription": "Auditoria epistêmica"
+  },
+  "name": "aegis",
+  "version": "0.8.0",
+  "description": "AEGIS núcleo unificado: auditoria epistêmica adversarial com análise argumentativa e multimodal.",
+  "author": {
+    "name": "Antonio Leme"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

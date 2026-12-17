@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEGIS 0.8.0 report contract",
   "type": "object",
   "required": [
     "version",
@@ -16,7 +17,12 @@
     "inference_chains",
     "auditor_fmea",
     "revisions",
-    "source_integrity"
+    "source_integrity",
+    "claims",
+    "coverage_detail",
+    "execution",
+    "argumentation",
+    "multimodal"
   ],
   "properties": {
     "version": {
@@ -31,7 +37,7 @@
     "cycles_completed": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 3
+      "maximum": 5
     },
     "sources": {
       "type": "array",
@@ -44,7 +50,9 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "title": {
             "type": "string"
@@ -71,7 +79,9 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "statement": {
             "type": "string"
@@ -93,11 +103,15 @@
           "limits",
           "motors",
           "sources",
-          "state"
+          "state",
+          "claim_id",
+          "hypothesis_ids"
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "proposition": {
             "type": "string"
@@ -119,7 +133,6 @@
           },
           "motors": {
             "type": "array",
-            "minItems": 1,
             "items": {
               "enum": [
                 "M01",
@@ -131,13 +144,17 @@
                 "M07",
                 "M08"
               ]
-            }
+            },
+            "minItems": 1
           },
           "sources": {
             "type": "array",
             "items": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
           },
           "state": {
             "enum": [
@@ -147,8 +164,46 @@
               "refutado",
               "não testável no corpus"
             ]
+          },
+          "claim_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "hypothesis_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "documentado",
+                    "sustentado"
+                  ]
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "sources": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "attacks": {
@@ -164,10 +219,14 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "objection": {
             "type": "string"
@@ -195,20 +254,22 @@
       "items": {
         "type": "object",
         "required": [
-          "id",
-          "status",
-          "source_refs",
           "claim_id",
           "basis",
           "gap",
           "impact",
           "revision_test",
           "diligence",
-          "limit"
+          "limit",
+          "id",
+          "status",
+          "source_refs"
         ],
         "properties": {
           "claim_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "basis": {
             "type": "string"
@@ -232,6 +293,7 @@
             "enum": [
               "G00",
               "G01",
+              "G01-I",
               "G02",
               "G03",
               "G04"
@@ -254,60 +316,8 @@
           }
         }
       },
-      "minItems": 5,
+      "minItems": 1,
       "allOf": [
-        {
-          "contains": {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "properties": {
-              "id": {
-                "const": "G00"
-              }
-            }
-          }
-        },
-        {
-          "contains": {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "properties": {
-              "id": {
-                "const": "G01"
-              }
-            }
-          }
-        },
-        {
-          "contains": {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "properties": {
-              "id": {
-                "const": "G02"
-              }
-            }
-          }
-        },
-        {
-          "contains": {
-            "type": "object",
-            "required": [
-              "id"
-            ],
-            "properties": {
-              "id": {
-                "const": "G03"
-              }
-            }
-          }
-        },
         {
           "contains": {
             "type": "object",
@@ -335,12 +345,14 @@
           "impact",
           "recovery",
           "discriminating_test",
-          "status",
-          "source_refs"
+          "source_refs",
+          "status"
         ],
         "properties": {
           "claim_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "element": {
             "type": "string"
@@ -395,7 +407,9 @@
         ],
         "properties": {
           "claim_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "observation": {
             "type": "string"
@@ -475,7 +489,9 @@
         ],
         "properties": {
           "target": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "previous": {
             "type": "string"
@@ -497,7 +513,6 @@
     },
     "source_integrity": {
       "type": "array",
-      "minItems": 1,
       "items": {
         "type": "object",
         "required": [
@@ -506,35 +521,75 @@
           "hypothesis_id",
           "hypothesis",
           "applicability",
-          "state",
           "basis",
           "alternatives",
           "discriminating_test",
           "test_result",
           "objective_accuracy",
           "intent",
-          "limits"
+          "limits",
+          "state"
         ],
         "properties": {
           "source_id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "claim_id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "hypothesis_id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "hypothesis": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "applicability": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "alternatives": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "discriminating_test": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "test_result": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "objective_accuracy": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "limits": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "state": {
             "enum": [
@@ -545,34 +600,421 @@
               "não testável no corpus",
               "não aplicável"
             ]
-          },
-          "basis": {
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "epistemic_class",
+          "source_ids"
+        ],
+        "properties": {
+          "id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "epistemic_class": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "coverage_detail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "scope",
+          "limit",
+          "status",
+          "claim_ids"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "integral",
+              "parcial",
+              "não lido",
+              "inacessível"
+            ]
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "depth",
+        "rationale",
+        "stopping_reason",
+        "model",
+        "max_cycles",
+        "motor_status",
+        "independence"
+      ],
+      "properties": {
+        "depth": {
+          "enum": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "stopping_reason": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "max_cycles": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 5
+        },
+        "motor_status": {
+          "type": "object",
+          "required": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "properties": {
+            "M01": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M02": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M03": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M04": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M05": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M06": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M07": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            },
+            "M08": {
+              "enum": [
+                "verificado",
+                "parcial",
+                "bloqueado",
+                "não aplicável",
+                "não executado"
+              ]
+            }
+          }
+        },
+        "independence": {
+          "type": "object",
+          "required": [
+            "methodological",
+            "computational",
+            "evidential",
+            "validation",
+            "evidence"
+          ],
+          "properties": {
+            "methodological": {
+              "type": "string"
+            },
+            "computational": {
+              "enum": [
+                "isolada comprovada",
+                "sequencial compartilhada",
+                "não verificada"
+              ]
+            },
+            "evidential": {
+              "type": "string"
+            },
+            "validation": {
+              "enum": [
+                "independente comprovada",
+                "autoavaliação",
+                "não verificada"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "argumentation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "request_anchor",
+          "original_object",
+          "represented_object",
+          "strongest_implicit_reading",
+          "applicable_rule",
+          "warrant",
+          "support",
+          "counterexample",
+          "decision",
+          "effect",
+          "bilateral_test",
+          "revision_condition",
+          "source_ids",
+          "state"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "request_anchor": {
+            "type": "string"
+          },
+          "original_object": {
+            "type": "string"
+          },
+          "represented_object": {
+            "type": "string"
+          },
+          "strongest_implicit_reading": {
+            "type": "string"
+          },
+          "applicable_rule": {
+            "type": "string"
+          },
+          "warrant": {
+            "type": "string"
+          },
+          "support": {
+            "type": "string"
+          },
+          "counterexample": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "bilateral_test": {
+            "type": "string"
+          },
+          "revision_condition": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "state": {
+            "enum": [
+              "documentado",
+              "sustentado",
+              "inconclusivo",
+              "refutado",
+              "não testável no corpus"
+            ]
+          }
+        }
+      }
+    },
+    "multimodal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "source_id",
+          "provenance",
+          "speaker",
+          "certainty",
+          "transcript",
+          "alternative_transcript",
+          "observation",
+          "framing",
+          "testable_proposition",
+          "inference",
+          "alternatives",
+          "external_test",
+          "revision_evidence",
+          "start_seconds",
+          "end_seconds",
+          "state"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "certainty": {
+            "type": "string"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "alternative_transcript": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "framing": {
+            "type": "string"
+          },
+          "testable_proposition": {
+            "type": "string"
+          },
+          "inference": {
+            "type": "string"
           },
           "alternatives": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           },
-          "discriminating_test": {
-            "type": "string",
-            "minLength": 1
+          "external_test": {
+            "type": "string"
           },
-          "test_result": {
-            "type": "string",
-            "minLength": 1
+          "revision_evidence": {
+            "type": "string"
           },
-          "objective_accuracy": {
-            "type": "string",
-            "minLength": 1
+          "start_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
           },
-          "intent": {
-            "type": "string",
-            "minLength": 1
+          "end_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
           },
-          "limits": {
-            "type": "string",
-            "minLength": 1
+          "state": {
+            "enum": [
+              "documentado",
+              "sustentado",
+              "inconclusivo",
+              "refutado",
+              "não testável no corpus"
+            ]
           }
         }
       }
